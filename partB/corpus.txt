@@ -1,0 +1,41 @@
+def compute_average_token_length(token_list, include_whitespace_tokens):
+    total_length = 0
+    counted_tokens = 0
+    for token in token_list:
+        if token.type == "WS" and not include_whitespace_tokens:
+            continue
+        total_length = total_length + len(token.lexeme)
+        counted_tokens = counted_tokens + 1
+    if counted_tokens == 0:
+        return 0.0
+    return total_length / counted_tokens
+
+
+class InternationalizationConfigurationManager:
+    def __init__(self, default_locale, fallback_threshold):
+        self.default_locale = default_locale
+        self.fallback_threshold = fallback_threshold
+        self.max_retries = 3
+        self.timeout_seconds = 12.75
+
+    def should_fallback(self, confidence_score):
+        return confidence_score < self.fallback_threshold
+
+Tokenizers sit quietly at the front of every large language model. Before a
+single matrix multiplication happens, the raw text is chopped into pieces, and
+those pieces decide what the model can see. A classical lexer, like the one we
+built in Part A, uses regular expressions compiled into a deterministic finite
+automaton and scans by maximal munch. Its vocabulary is tiny and fixed: a few
+token classes such as IDENT, INT, FLOAT and OP. Words like antidisestablishmentarianism
+or floccinaucinihilipilification are still one IDENT token, no matter how rare.
+
+Byte pair encoding takes the opposite approach. It starts from bytes and greedily
+merges the most frequent adjacent pairs, so common words become single tokens
+while rare words, long identifiers such as InternationalizationConfigurationManager,
+and numbers like 3141592653589793 or 2026 are split into several subword pieces.
+Emoji are an interesting stress test: 🚀 and 🤖 and 👩‍💻 are multi-byte UTF-8
+sequences, so a byte-level tokenizer always handles them, while a lexer whose
+alphabet is only ASCII letters, digits and operators simply has no rule for them.
+The same is true for non-Latin scripts such as Arabic: مرحبا بالعالم.
+In short, the lexer gives exact, explainable tokens for a language we designed,
+while the learned tokenizer trades that precision for coverage of everything.
