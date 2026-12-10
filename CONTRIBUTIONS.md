@@ -7,8 +7,8 @@ write "Individual work" in the table below.
 
 | Name | Student ID | GitHub username |
 |---|---|---|
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
-| <!-- full name --> | <!-- ID --> | <!-- @username --> |
+| Ghadeer Mohamed Jawad | 202406719 | @GhadeerMJ |
+| Zainab Ahmed Hussain | 202404782 | @ziz0o0 |
 
 ## Contributions
 
@@ -17,5 +17,5 @@ report sections). The shares must sum to 100%.
 
 | Member | Main contributions | Approx. share |
 |---|---|---|
-| <!-- name --> | <!-- e.g. A1 spec loader, A2 regex parser, CLI, report §comparison --> | <!-- % --> |
-| <!-- name --> | <!-- e.g. A3 determinization, A4 scanner, examples, report §theory --> | <!-- % --> |
+| Ghadeer Mohamed Jawad | A1 spec loader (token classes, added PUNCT/STRING/extra OP), A2 regex parser and Thompson NFA construction, CLI, unit tests for parsing and NFA; Part B comparison script and corpus; report §1 Introduction, §2 Setup, §3 Results | 50% |
+| Zainab Ahmed Hussain | A3 determinization (subset construction), A4 maximal-munch scanner with UNKNOWN handling, examples, unit tests for DFA and scanner; bonus scratch BPE vs. tiktoken; report §4 Theory ↔ Practice, §5 Bonus, §6 Conclusion | 50% |
