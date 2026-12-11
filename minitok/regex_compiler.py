@@ -54,14 +54,14 @@ class _Parser:
             raise RegexSyntaxError("missing expression")
         return parts[0] if len(parts) == 1 else _Node("concat", children=parts)
 
-    def star(self) -> _Node:
+def star(self) -> _Node:
         node = self.atom()
         while self.peek() == "*":
             self.i += 1
             if node.kind == "group":
                 node = _Node("kleene", children=node.children)
             else:
-                node = _Node("plus", children=[node])
+                node = _Node("kleene", children=[node])
         return node
 
     def atom(self) -> _Node:
