@@ -61,7 +61,7 @@ def star(self) -> _Node:
             if node.kind == "group":
                 node = _Node("kleene", children=node.children)
             else:
-                node = _Node("kleene", children=[node])
+                node = _Node("plus", children=[node])
         return node
 
     def atom(self) -> _Node:
