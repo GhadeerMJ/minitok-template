@@ -58,10 +58,7 @@ class _Parser:
         node = self.atom()
         while self.peek() == "*":
             self.i += 1
-            if node.kind == "group":
-                node = _Node("kleene", children=node.children)
-            else:
-                node = _Node("plus", children=[node])
+            node = _Node("plus", children=[node])
         return node
 
     def atom(self) -> _Node:
