@@ -194,7 +194,6 @@ def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
     by_name = {token.name: token for token in spec.tokens}
     output: list[Token] = []
     position = 0
-    previous_was_int = False
 
     # Dead states: non-accepting states whose every transition loops back to
     # themselves. Once there, no longer match is possible, so stop early.
@@ -206,8 +205,6 @@ def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
     while position < len(text):
         # Avoid silently splitting a digit-prefixed word into INT + IDENT:
         # report the first character after the number instead.
-        if previous_was_int and text[position].isalpha():
-            raise ScanError(f"no token matches at position {position}", position)
 
         state = dfa.start
         cursor = position
@@ -236,9 +233,6 @@ def scan(dfa: DFA, spec: "TokenSpec", text: str) -> list[Token]:
         lexeme = text[position:last_end]
         if not by_name[last_label].skip:
             output.append(Token(last_label, lexeme, position))
-            previous_was_int = last_label in ("INT", "FLOAT")
-        else:
-            previous_was_int = False
         position = last_end
 
     return output
