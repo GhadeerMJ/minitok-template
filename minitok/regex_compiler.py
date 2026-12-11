@@ -1,6 +1,6 @@
 """Part A2: parser and Thompson construction for the project's regex syntax.
 
-Note on '*':on a single atom (a*, <digit>*) it means one-or-more;
+Notes on '*':on a single atom (a*, <digit>*) it means one-or-more;
 on a parenthesized group ((a|b)*) it means zero-or-more.
 """
 from __future__ import annotations
@@ -54,7 +54,7 @@ class _Parser:
             raise RegexSyntaxError("missing expression")
         return parts[0] if len(parts) == 1 else _Node("concat", children=parts)
 
-def star(self) -> _Node:
+    def star(self) -> _Node:
         node = self.atom()
         while self.peek() == "*":
             self.i += 1
