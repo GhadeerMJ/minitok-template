@@ -130,3 +130,11 @@ Partial bonus is not awarded; the gate is all-or-nothing.
    run at least once (even if red).
 2. **Final submission:** the last push before the deadline announced on
    Blackboard is graded.
+
+## Tools used
+- ChatGPT and Claude: used for debugging specific error messages,
+  explaining concepts, running/explaining commands, and polishing
+  the wording of report.pdf.
+- They were also used to clean up and reorganize our existing code
+  (formatting, naming, comments, and splitting code into helper
+  functions) and to fix specific bugs we found.
